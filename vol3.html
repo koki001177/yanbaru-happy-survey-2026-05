@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>やんばるハッピーアンケート月次レポート — 令和8年6月</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --text: #222;
+    --text-mute: #555;
+    --text-sub: #777;
+    --rule: #cccccc;
+    --rule-light: #e3e3e3;
+    --bg: #ffffff;
+    --bg-alt: #f6f5f1;
+    --accent: #2f5a3f;
+    --accent-dark: #1f3f2c;
+    --warning: #8a3a26;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Serif JP", "ヒラギノ明朝 ProN", "游明朝", "Yu Mincho", serif;
+    font-size: 15px;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "palt";
+  }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .page-header {
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 0;
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 12px;
+    color: var(--text-mute);
+  }
+  .page-header .container { display: flex; justify-content: space-between; align-items: center; }
+
+  .cover { padding: 64px 0 48px; border-bottom: 2px solid var(--text); }
+  .cover .category {
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 13px; color: var(--accent); font-weight: 500;
+    margin-bottom: 16px; letter-spacing: 0.1em;
+  }
+  .cover h1 {
+    font-family: "Noto Serif JP", serif;
+    font-size: 30px; font-weight: 700; line-height: 1.55;
+    color: var(--text); margin-bottom: 16px;
+  }
+  .cover .subtitle {
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 14px; color: var(--text-mute); font-weight: 400; margin-bottom: 32px;
+  }
+  .cover .meta {
+    border-top: 1px solid var(--rule);
+    padding-top: 20px; font-size: 13px; color: var(--text-mute);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .cover .meta dt { font-family: "Noto Sans JP", sans-serif; font-size: 11px; color: var(--text-sub); margin-bottom: 4px; }
+  .cover .meta dd { font-size: 14px; color: var(--text); }
+
+  .notice {
+    background: #fff8ec;
+    border: 1px solid #e9d9a8;
+    padding: 14px 18px;
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.8;
+  }
+  .notice .label {
+    display: inline-block;
+    background: #c08a3c; color: white;
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 11px; padding: 2px 8px;
+    margin-right: 8px;
+  }
+
+  .toc {
+    background: var(--bg-alt);
+    padding: 28px 32px; margin: 40px 0;
+    border: 1px solid var(--rule-light);
+  }
+  .toc h2 {
+    font-family: "Noto Serif JP", serif; font-size: 16px; font-weight: 700;
+    margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--rule);
+  }
+  .toc ol { list-style: none; counter-reset: toc; }
+  .toc ol li {
+    counter-increment: toc; padding: 6px 0; font-size: 14px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .toc ol li::before {
+    content: counter(toc) ".";
+    font-family: "Noto Sans JP", sans-serif;
+    color: var(--accent); font-weight: 500;
+    width: 24px; flex-shrink: 0;
+  }
+  .toc ol li a { color: var(--text); text-decoration: none; }
+  .toc ol li a:hover { color: var(--accent); text-decoration: underline; }
+
+  main { padding: 24px 0 80px; }
+
+  section.chapter { margin-bottom: 64px; }
+  .chapter-head {
+    border-top: 2px solid var(--accent);
+    padding-top: 12px; margin-bottom: 24px;
+  }
+  .chapter-head .num {
+    font-family: "Noto Sans JP", sans-serif; font-size: 12px;
+    color: var(--accent); font-weight: 500; margin-bottom: 6px;
+  }
+  .chapter-head h2 {
+    font-family: "Noto Serif JP", serif; font-size: 22px; font-weight: 700;
+    color: var(--text); line-height: 1.5;
+  }
+
+  .lead { font-size: 15px; line-height: 2; margin-bottom: 24px; color: var(--text); }
+  .lead b { font-weight: 700; color: var(--text); }
+
+  h3.sub {
+    font-family: "Noto Serif JP", serif; font-size: 17px; font-weight: 700;
+    color: var(--text);
+    border-left: 4px solid var(--accent);
+    padding-left: 12px; margin: 32px 0 14px;
+  }
+
+  p { margin-bottom: 12px; font-size: 14.5px; line-height: 1.95; }
+
+  .summary-box { border: 1px solid var(--rule); margin: 24px 0; }
+  .summary-box .row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--rule-light);
+  }
+  .summary-box .row:last-child { border-bottom: none; }
+  .summary-box .cell {
+    padding: 14px 16px; border-right: 1px solid var(--rule-light);
+    font-size: 13px;
+  }
+  .summary-box .cell:last-child { border-right: none; }
+  .summary-box .cell .label {
+    font-family: "Noto Sans JP", sans-serif; font-size: 11px;
+    color: var(--text-sub); margin-bottom: 4px;
+  }
+  .summary-box .cell .value {
+    font-family: "Noto Serif JP", serif; font-size: 22px;
+    font-weight: 700; color: var(--text);
+  }
+  .summary-box .cell .value .unit {
+    font-size: 12px; color: var(--text-mute); font-weight: 400; margin-left: 2px;
+  }
+  .summary-box .cell .sub { font-size: 11px; color: var(--text-sub); margin-top: 4px; }
+  .summary-box .cell .delta { font-family: "Noto Sans JP", sans-serif; font-size: 11px; margin-left: 6px; }
+  .delta-up { color: #2f5a3f; }
+  .delta-down { color: #8a3a26; }
+
+  .keypoint {
+    background: var(--bg-alt); border: 1px solid var(--rule-light);
+    padding: 20px 24px; margin: 20px 0;
+  }
+  .keypoint h4 {
+    font-family: "Noto Sans JP", sans-serif; font-size: 12px;
+    color: var(--accent); font-weight: 700; margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
+  .keypoint ol { list-style: none; counter-reset: kp; }
+  .keypoint ol li {
+    counter-increment: kp; padding: 6px 0 6px 28px; position: relative;
+    font-size: 14px; line-height: 1.95;
+  }
+  .keypoint ol li::before {
+    content: "(" counter(kp) ")"; position: absolute; left: 0;
+    color: var(--accent); font-family: "Noto Sans JP", sans-serif; font-weight: 500;
+  }
+
+  table.data {
+    width: 100%; border-collapse: collapse;
+    margin: 16px 0 20px; font-size: 13.5px;
+  }
+  table.data th, table.data td {
+    padding: 8px 12px; border: 1px solid var(--rule-light);
+    text-align: left; vertical-align: middle;
+  }
+  table.data thead th {
+    background: var(--bg-alt);
+    font-family: "Noto Sans JP", sans-serif; font-size: 12px;
+    font-weight: 500; color: var(--text-mute);
+    border-bottom: 2px solid var(--text-mute);
+  }
+  table.data td.num {
+    text-align: center; color: var(--text-mute);
+    font-family: "Noto Sans JP", sans-serif; font-size: 12px; width: 40px;
+  }
+  table.data td.theme { font-weight: 500; }
+  table.data td.cnt, table.data td.pct {
+    text-align: right; font-family: "Noto Sans JP", sans-serif; width: 80px;
+  }
+  table.data td.bar { width: 160px; padding: 0 12px; }
+  table.data td.bar .bar-inner { height: 8px; background: var(--accent); }
+  table.data tr.warn td.bar .bar-inner { background: var(--warning); }
+
+  .voices { margin: 16px 0 20px; }
+  .voice {
+    background: var(--bg-alt);
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px; margin-bottom: 8px;
+    font-size: 13.5px; line-height: 1.85; color: var(--text);
+  }
+  .voice.warn { border-left-color: var(--warning); }
+  .voice .meta {
+    display: block; font-family: "Noto Sans JP", sans-serif; font-size: 11px;
+    color: var(--text-sub); margin-top: 6px;
+  }
+
+  .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0; }
+  .chart-block { border: 1px solid var(--rule-light); padding: 20px; }
+  .chart-block .ttl {
+    font-family: "Noto Serif JP", serif; font-size: 14px; font-weight: 700;
+    color: var(--text); margin-bottom: 6px;
+  }
+  .chart-block .note {
+    font-family: "Noto Sans JP", sans-serif; font-size: 11px;
+    color: var(--text-sub); margin-bottom: 12px;
+  }
+  .chart-box { position: relative; height: 260px; }
+
+  .seg-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+  .seg-card { border: 1px solid var(--rule-light); padding: 20px; }
+  .seg-card h4 { font-family: "Noto Serif JP", serif; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .seg-card .n {
+    font-family: "Noto Sans JP", sans-serif; font-size: 11px;
+    color: var(--text-sub); margin-bottom: 14px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  .seg-card .seg-section { margin-bottom: 14px; }
+  .seg-card .seg-section h5 {
+    font-family: "Noto Sans JP", sans-serif; font-size: 11px;
+    color: var(--text-mute); font-weight: 500;
+    margin-bottom: 6px; letter-spacing: 0.05em;
+  }
+  .seg-card .seg-section h5.warn { color: var(--warning); }
+  .seg-card .seg-section ul { list-style: none; font-size: 13px; }
+  .seg-card .seg-section ul li {
+    padding: 4px 0; display: flex; justify-content: space-between;
+    border-bottom: 1px dotted var(--rule-light);
+  }
+  .seg-card .seg-section ul li:last-child { border-bottom: none; }
+  .seg-card .seg-section ul li b {
+    font-family: "Noto Sans JP", sans-serif; font-weight: 500; color: var(--accent);
+  }
+  .seg-card .seg-note {
+    font-size: 12px; color: var(--text-mute); line-height: 1.8;
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px dashed var(--rule-light);
+  }
+
+  .seg-5col { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 20px 0; }
+  .seg-mini { border: 1px solid var(--rule-light); padding: 12px; font-size: 12px; }
+  .seg-mini h5 { font-family: "Noto Serif JP", serif; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .seg-mini .n {
+    font-family: "Noto Sans JP", sans-serif; font-size: 10px;
+    color: var(--text-sub); margin-bottom: 10px; padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  .seg-mini .lbl {
+    font-family: "Noto Sans JP", sans-serif; font-size: 10px;
+    color: var(--accent); margin-top: 8px; margin-bottom: 2px;
+  }
+  .seg-mini .lbl.warn { color: var(--warning); }
+  .seg-mini ul { list-style: none; font-size: 11.5px; line-height: 1.6; }
+  .seg-mini ul li b {
+    font-family: "Noto Sans JP", sans-serif; color: var(--text-mute); margin-left: 4px;
+  }
+
+  .proposal-list { margin: 20px 0; }
+  .proposal { border: 1px solid var(--rule-light); padding: 20px 24px; margin-bottom: 12px; }
+  .proposal .head {
+    display: flex; align-items: baseline; gap: 12px;
+    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--rule-light);
+  }
+  .proposal .head .no {
+    font-family: "Noto Sans JP", sans-serif; font-size: 11px;
+    color: var(--accent); font-weight: 500;
+  }
+  .proposal .head .tag {
+    font-family: "Noto Sans JP", sans-serif; font-size: 10px;
+    background: var(--accent); color: white; padding: 2px 8px;
+  }
+  .proposal h4 {
+    font-family: "Noto Serif JP", serif; font-size: 16px; font-weight: 700;
+    margin-bottom: 8px; line-height: 1.6;
+  }
+  .proposal p { font-size: 13.5px; line-height: 1.9; color: var(--text); }
+  .proposal .target {
+    margin-top: 10px; font-family: "Noto Sans JP", sans-serif; font-size: 11px;
+    color: var(--text-mute); background: var(--bg-alt); padding: 6px 10px;
+  }
+  .proposal .target strong { color: var(--text); margin-right: 6px; }
+
+  footer {
+    background: var(--bg-alt); border-top: 2px solid var(--text);
+    padding: 32px 0; margin-top: 60px; font-size: 12px; color: var(--text-mute);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px;
+    padding-bottom: 20px; border-bottom: 1px solid var(--rule);
+  }
+  footer h5 {
+    font-family: "Noto Sans JP", sans-serif; font-size: 11px;
+    color: var(--text); font-weight: 700; margin-bottom: 8px;
+  }
+  footer p { font-size: 12px; line-height: 1.85; }
+  .colophon {
+    padding-top: 14px; font-family: "Noto Sans JP", sans-serif;
+    font-size: 11px; color: var(--text-sub);
+    display: flex; justify-content: space-between;
+  }
+
+  @media (max-width: 760px) {
+    .container { padding: 0 16px; }
+    .cover h1 { font-size: 22px; }
+    .cover .meta { grid-template-columns: 1fr 1fr; }
+    .summary-box .row { grid-template-columns: 1fr 1fr; }
+    .summary-box .cell:nth-child(2) { border-right: none; }
+    .chart-row, .seg-2col, .footer-grid { grid-template-columns: 1fr; }
+    .seg-5col { grid-template-columns: 1fr 1fr; }
+    .colophon { flex-direction: column; gap: 6px; }
+    table.data td.bar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="container">
+    <div>一般社団法人沖縄やんばるDMO</div>
+    <div>やんばるハッピーアンケート月次レポート　Vol. 3（令和8年6月）</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 表紙 -->
+  <section class="cover">
+    <div class="category">やんばるハッピーアンケート月次レポート</div>
+    <h1>令和8年6月度<br/>やんばるハッピーアンケート 集計報告</h1>
+    <div class="subtitle">YAMBARU HAPPY SURVEY ／ MONTHLY REPORT — June 2026</div>
+
+    <dl class="meta">
+      <div><dt>号数</dt><dd>Vol. 3</dd></div>
+      <div><dt>集計期間</dt><dd>令和8年6月1日〜30日</dd></div>
+      <div><dt>有効回答数</dt><dd>●●●件</dd></div>
+      <div><dt>発行日</dt><dd>令和8年7月●日</dd></div>
+    </dl>
+
+    <div class="notice">
+      <span class="label">本号の注記</span>●●
+    </div>
+  </section>
+
+  <!-- 目次 -->
+  <nav class="toc">
+    <h2>目　次</h2>
+    <ol>
+      <li><a href="#c1">6月の概況と要旨</a></li>
+      <li><a href="#c2">回答者プロフィール</a></li>
+      <li><a href="#c3">6月を彩るトピック（観光・体験／食／課題）</a></li>
+      <li><a href="#c4">性別で見る感動と課題</a></li>
+      <li><a href="#c5">年代で見る感動と課題</a></li>
+      <li><a href="#c6">同行者で見る感動と課題</a></li>
+      <li><a href="#c7">アクション提案</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+  <!-- 第1章 -->
+  <section class="chapter" id="c1">
+    <div class="chapter-head">
+      <div class="num">第1章</div>
+      <h2>6月の概況と要旨</h2>
+    </div>
+
+    <p class="lead">
+      ●●
+    </p>
+
+    <div class="summary-box">
+      <div class="row">
+        <div class="cell">
+          <div class="label">有効回答数</div>
+          <div class="value">●●●<span class="unit">件</span><span class="delta delta-up">±●●</span></div>
+          <div class="sub">県外 ●●.●% ／ 県内 ●●.●%</div>
+        </div>
+        <div class="cell">
+          <div class="label">体験・サービス満足度</div>
+          <div class="value">●●.●<span class="unit">%</span><span class="delta delta-up">±●.●pt</span></div>
+          <div class="sub">「満足」以上の比率</div>
+        </div>
+        <div class="cell">
+          <div class="label">再来訪意向</div>
+          <div class="value">●●.●<span class="unit">%</span><span class="delta delta-up">±●.●pt</span></div>
+          <div class="sub">「必ず来たい」●●.●% を含む</div>
+        </div>
+        <div class="cell">
+          <div class="label">NPS（推奨度）</div>
+          <div class="value">+●●.●<span class="delta delta-up">±●.●pt</span></div>
+          <div class="sub">推奨者 ●●.●% ／ 批判者 ●.●%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="keypoint">
+      <h4>本月の要旨</h4>
+      <ol>
+        <li>●●</li>
+        <li>●●</li>
+        <li>●●</li>
+        <li>●●</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 第2章 -->
+  <section class="chapter" id="c2">
+    <div class="chapter-head">
+      <div class="num">第2章</div>
+      <h2>回答者プロフィール</h2>
+    </div>
+
+    <p class="lead">
+      ●●
+    </p>
+
+    <h3 class="sub">2-1　居住地・年代</h3>
+    <div class="chart-row">
+      <div class="chart-block">
+        <div class="ttl">居住地（上位10）</div>
+        <div class="note">n=●●●　単位：件</div>
+        <div class="chart-box"><canvas id="chartOrigin"></canvas></div>
+      </div>
+      <div class="chart-block">
+        <div class="ttl">年代別構成</div>
+        <div class="note">n=●●●　単位：件</div>
+        <div class="chart-box"><canvas id="chartAge"></canvas></div>
+      </div>
+    </div>
+
+    <h3 class="sub">2-2　同行者・訪問回数</h3>
+    <div class="chart-row">
+      <div class="chart-block">
+        <div class="ttl">同行者構成</div>
+        <div class="note">n=●●●　単位：件</div>
+        <div class="chart-box"><canvas id="chartCompanion"></canvas></div>
+      </div>
+      <div class="chart-block">
+        <div class="ttl">訪問回数</div>
+        <div class="note">n=●●●　単位：件</div>
+        <div class="chart-box"><canvas id="chartVisitCount"></canvas></div>
+      </div>
+    </div>
+
+    <p style="font-size: 13.5px; color: var(--text-mute); margin-top: 16px;">
+      ●●
+    </p>
+  </section>
+
+  <!-- 第3章 -->
+  <section class="chapter" id="c3">
+    <div class="chapter-head">
+      <div class="num">第3章</div>
+      <h2>6月を彩るトピック</h2>
+    </div>
+
+    <p class="lead">
+      ●●
+    </p>
+
+    <h3 class="sub">3-1　ポジティブな感動 ── 観光・体験</h3>
+    <table class="data">
+      <thead>
+        <tr><th>No.</th><th>テーマ</th><th>件数</th><th>比率</th><th>分布</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr><td class="num">2</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr><td class="num">3</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr><td class="num">4</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr><td class="num">5</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr><td class="num">6</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr><td class="num">7</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+      </tbody>
+    </table>
+
+    <p>
+      ●●
+    </p>
+
+    <div class="voices">
+      <div class="voice">●●<span class="meta">●●／●●／●●／●●</span></div>
+      <div class="voice">●●<span class="meta">●●／●●／●●／●●</span></div>
+      <div class="voice">●●<span class="meta">●●／●●／●●／●●</span></div>
+      <div class="voice">●●<span class="meta">●●／●●／●●／●●</span></div>
+    </div>
+
+    <h3 class="sub">3-2　ポジティブな感動 ── 食</h3>
+    <table class="data">
+      <thead>
+        <tr><th>No.</th><th>テーマ</th><th>件数</th><th>比率</th><th>分布</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr><td class="num">2</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr><td class="num">3</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr><td class="num">4</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr><td class="num">5</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr><td class="num">6</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+      </tbody>
+    </table>
+
+    <p>
+      ●●
+    </p>
+
+    <div class="voices">
+      <div class="voice">●●<span class="meta">●●／●●／●●／●●</span></div>
+      <div class="voice">●●<span class="meta">●●／●●／●●／●●</span></div>
+      <div class="voice">●●<span class="meta">●●／●●／●●／●●</span></div>
+    </div>
+
+    <h3 class="sub">3-3　課題・改善要望</h3>
+    <p style="font-size: 13.5px; color: var(--text-mute);">改善要望「あり」と回答した●●●名（全回答の●●.●%）の自由記述から分類。</p>
+    <table class="data">
+      <thead>
+        <tr><th>No.</th><th>テーマ</th><th>件数</th><th>比率</th><th>分布</th></tr>
+      </thead>
+      <tbody>
+        <tr class="warn"><td class="num">1</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr class="warn"><td class="num">2</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr class="warn"><td class="num">3</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr class="warn"><td class="num">4</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr class="warn"><td class="num">5</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr class="warn"><td class="num">6</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+        <tr class="warn"><td class="num">7</td><td class="theme">●●</td><td class="cnt">●●</td><td class="pct">●.●%</td><td class="bar"><span class="bar-inner" style="width: 0%;"></span></td></tr>
+      </tbody>
+    </table>
+
+    <p>
+      ●●
+    </p>
+
+    <div class="voices">
+      <div class="voice warn">●●<span class="meta">改善要望／●●</span></div>
+      <div class="voice warn">●●<span class="meta">改善要望／●●</span></div>
+      <div class="voice warn">●●<span class="meta">改善要望／●●</span></div>
+      <div class="voice warn">●●<span class="meta">改善要望／●●</span></div>
+      <div class="voice warn">●●<span class="meta">改善要望／●●</span></div>
+    </div>
+  </section>
+
+  <!-- 第4章 -->
+  <section class="chapter" id="c4">
+    <div class="chapter-head">
+      <div class="num">第4章</div>
+      <h2>性別で見る感動と課題</h2>
+    </div>
+
+    <p class="lead">
+      ●●
+    </p>
+
+    <div class="seg-2col">
+      <div class="seg-card">
+        <h4>女性回答者</h4>
+        <div class="n">n=●●●　全回答の●●.●%</div>
+        <div class="seg-section">
+          <h5>ポジティブ感動 ── 観光・体験</h5>
+          <ul>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+          </ul>
+        </div>
+        <div class="seg-section">
+          <h5>ポジティブ感動 ── 食</h5>
+          <ul>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+          </ul>
+        </div>
+        <div class="seg-section">
+          <h5 class="warn">課題・改善要望</h5>
+          <ul>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+          </ul>
+        </div>
+        <p class="seg-note">●●</p>
+      </div>
+
+      <div class="seg-card">
+        <h4>男性回答者</h4>
+        <div class="n">n=●●●　全回答の●●.●%</div>
+        <div class="seg-section">
+          <h5>ポジティブ感動 ── 観光・体験</h5>
+          <ul>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+          </ul>
+        </div>
+        <div class="seg-section">
+          <h5>ポジティブ感動 ── 食</h5>
+          <ul>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+          </ul>
+        </div>
+        <div class="seg-section">
+          <h5 class="warn">課題・改善要望</h5>
+          <ul>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+          </ul>
+        </div>
+        <p class="seg-note">●●</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第5章 -->
+  <section class="chapter" id="c5">
+    <div class="chapter-head">
+      <div class="num">第5章</div>
+      <h2>年代で見る感動と課題</h2>
+    </div>
+
+    <p class="lead">
+      ●●
+    </p>
+
+    <div class="seg-5col">
+      <div class="seg-mini">
+        <h5>20代以下</h5><div class="n">n=●●（●●.●%）</div>
+        <div class="lbl">体験</div>
+        <ul><li>●●<b>●●</b></li><li>●●<b>●●</b></li><li>●●<b>●●</b></li></ul>
+        <div class="lbl warn">課題</div>
+        <ul><li>●●<b>●●</b></li><li>●●<b>●●</b></li><li>●●<b>●●</b></li></ul>
+      </div>
+      <div class="seg-mini">
+        <h5>30代</h5><div class="n">n=●●（●●.●%）</div>
+        <div class="lbl">体験</div>
+        <ul><li>●●<b>●●</b></li><li>●●<b>●●</b></li><li>●●<b>●●</b></li></ul>
+        <div class="lbl warn">課題</div>
+        <ul><li>●●<b>●●</b></li><li>●●<b>●●</b></li><li>●●<b>●●</b></li></ul>
+      </div>
+      <div class="seg-mini">
+        <h5>40代</h5><div class="n">n=●●（●●.●%）</div>
+        <div class="lbl">体験</div>
+        <ul><li>●●<b>●●</b></li><li>●●<b>●●</b></li><li>●●<b>●●</b></li></ul>
+        <div class="lbl warn">課題</div>
+        <ul><li>●●<b>●●</b></li><li>●●<b>●●</b></li><li>●●<b>●●</b></li></ul>
+      </div>
+      <div class="seg-mini">
+        <h5>50代</h5><div class="n">n=●●（●●.●%）</div>
+        <div class="lbl">体験</div>
+        <ul><li>●●<b>●●</b></li><li>●●<b>●●</b></li><li>●●<b>●●</b></li></ul>
+        <div class="lbl warn">課題</div>
+        <ul><li>●●<b>●●</b></li><li>●●<b>●●</b></li><li>●●<b>●●</b></li></ul>
+      </div>
+      <div class="seg-mini">
+        <h5>60代以上</h5><div class="n">n=●●（●●.●%）</div>
+        <div class="lbl">体験</div>
+        <ul><li>●●<b>●●</b></li><li>●●<b>●●</b></li><li>●●<b>●●</b></li></ul>
+        <div class="lbl warn">課題</div>
+        <ul><li>●●<b>●●</b></li><li>●●<b>●●</b></li><li>●●<b>●●</b></li></ul>
+      </div>
+    </div>
+
+    <p>
+      ●●
+    </p>
+  </section>
+
+  <!-- 第6章 -->
+  <section class="chapter" id="c6">
+    <div class="chapter-head">
+      <div class="num">第6章</div>
+      <h2>同行者で見る感動と課題</h2>
+    </div>
+
+    <p class="lead">
+      ●●
+    </p>
+
+    <div class="seg-2col">
+      <div class="seg-card">
+        <h4>パートナーと</h4>
+        <div class="n">n=●●●（●●.●%）　●●</div>
+        <div class="seg-section">
+          <h5>体験</h5>
+          <ul>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+          </ul>
+        </div>
+        <div class="seg-section">
+          <h5 class="warn">課題</h5>
+          <ul>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+          </ul>
+        </div>
+        <p class="seg-note">●●</p>
+      </div>
+      <div class="seg-card">
+        <h4>家族で</h4>
+        <div class="n">n=●●●（●●.●%）　●●</div>
+        <div class="seg-section">
+          <h5>体験</h5>
+          <ul>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+          </ul>
+        </div>
+        <div class="seg-section">
+          <h5 class="warn">課題</h5>
+          <ul>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+          </ul>
+        </div>
+        <p class="seg-note">●●</p>
+      </div>
+    </div>
+
+    <div class="seg-2col" style="margin-top: 16px;">
+      <div class="seg-card">
+        <h4>ひとり旅</h4>
+        <div class="n">n=●●（●.●%）　●●</div>
+        <div class="seg-section">
+          <h5>体験</h5>
+          <ul>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+          </ul>
+        </div>
+        <div class="seg-section">
+          <h5 class="warn">課題</h5>
+          <ul>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+          </ul>
+        </div>
+        <p class="seg-note">●●</p>
+      </div>
+      <div class="seg-card">
+        <h4>友人と</h4>
+        <div class="n">n=●●（●.●%）　●●</div>
+        <div class="seg-section">
+          <h5>体験</h5>
+          <ul>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+          </ul>
+        </div>
+        <div class="seg-section">
+          <h5 class="warn">課題</h5>
+          <ul>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+            <li>●●<b>●●件</b></li>
+          </ul>
+        </div>
+        <p class="seg-note">●●</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第7章 -->
+  <section class="chapter" id="c7">
+    <div class="chapter-head">
+      <div class="num">第7章</div>
+      <h2>アクション提案</h2>
+    </div>
+
+    <p class="lead">
+      本月の集計・分析を踏まえ、観光関連事業者・自治体・観光協会・DMOにおける具体的なアクションとして、以下5つの提案を行う。●●
+    </p>
+
+    <div class="proposal-list">
+
+      <div class="proposal">
+        <div class="head"><div class="no">提案1</div><div class="tag">●●</div></div>
+        <h4>●●</h4>
+        <p>●●</p>
+        <div class="target"><strong>主要ターゲット</strong>●●／●●／●●</div>
+      </div>
+
+      <div class="proposal">
+        <div class="head"><div class="no">提案2</div><div class="tag">●●</div></div>
+        <h4>●●</h4>
+        <p>●●</p>
+        <div class="target"><strong>主要ターゲット</strong>●●／●●／●●</div>
+      </div>
+
+      <div class="proposal">
+        <div class="head"><div class="no">提案3</div><div class="tag">●●</div></div>
+        <h4>●●</h4>
+        <p>●●</p>
+        <div class="target"><strong>主要ターゲット</strong>●●／●●／●●</div>
+      </div>
+
+      <div class="proposal">
+        <div class="head"><div class="no">提案4</div><div class="tag">●●</div></div>
+        <h4>●●</h4>
+        <p>●●</p>
+        <div class="target"><strong>主要ターゲット</strong>●●／●●／●●</div>
+      </div>
+
+      <div class="proposal">
+        <div class="head"><div class="no">提案5</div><div class="tag">●●</div></div>
+        <h4>●●</h4>
+        <p>●●</p>
+        <div class="target"><strong>主要ターゲット</strong>●●／●●／●●</div>
+      </div>
+
+    </div>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h5>本レポートについて</h5>
+        <p>
+          本レポートは、やんばるエリア（沖縄本島北部 ── 名護市・本部町・恩納村・国頭村・大宜味村・東村・伊江村・今帰仁村・金武町）の宿泊施設・観光拠点・飲食店に設置されたQRコードから回答された国内観光ウェブアンケートを集計し、自由記述を含めてテーマ別に編集したものです。月次で更新されます。
+        </p>
+      </div>
+      <div>
+        <h5>調査概要</h5>
+        <p>
+          集計期間：令和8年6月1日〜30日<br/>
+          有効回答数：n＝●●●件<br/>
+          対象：国内居住者<br/>
+          内訳：沖縄県内 ●●.●% ／ 県外 ●●.●%<br/>
+          集計方法：単純集計・自由記述キーワード抽出
+        </p>
+      </div>
+      <div>
+        <h5>ご利用にあたって</h5>
+        <p>
+          宿泊・飲食・観光・交通事業者／自治体・観光協会・DMO／商品開発・プロモーション・企画立案にあたる方々の根拠データとして自由にご活用いただけます。
+        </p>
+      </div>
+    </div>
+    <div class="colophon">
+      <div>発行：一般社団法人沖縄やんばるDMO</div>
+      <div>YAMBARU HAPPY SURVEY ／ Vol. 3 — 令和8年7月●日発行</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+Chart.defaults.font.family = '"Noto Sans JP", sans-serif';
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#555';
+Chart.defaults.borderColor = '#e3e3e3';
+
+const ACCENT = '#2f5a3f';
+const ACCENT_LIGHT = '#6e8d77';
+const ACCENT_PALE = '#a8baa9';
+
+// 居住地（6月）
+new Chart(document.getElementById('chartOrigin'), {
+  type: 'bar',
+  data: {
+    labels: ['沖縄','●●','●●','●●','●●','●●','●●','●●','●●','●●'],
+    datasets: [{
+      data: [0,0,0,0,0,0,0,0,0,0],
+      backgroundColor: ACCENT, borderWidth: 0, barThickness: 14
+    }]
+  },
+  options: {
+    maintainAspectRatio: false, indexAxis: 'y',
+    scales: {
+      x: { grid: { color: '#eee' }, ticks: { font: { size: 11 } } },
+      y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+    },
+    plugins: { legend: { display: false } }
+  }
+});
+
+// 年代×性別（6月）
+new Chart(document.getElementById('chartAge'), {
+  type: 'bar',
+  data: {
+    labels: ['20代以下','30代','40代','50代','60代以上'],
+    datasets: [
+      { label: '女性', data: [0,0,0,0,0], backgroundColor: ACCENT, borderWidth: 0 },
+      { label: '男性', data: [0,0,0,0,0], backgroundColor: ACCENT_LIGHT, borderWidth: 0 },
+      { label: '無回答等', data: [0,0,0,0,0], backgroundColor: ACCENT_PALE, borderWidth: 0 }
+    ]
+  },
+  options: {
+    maintainAspectRatio: false,
+    scales: {
+      x: { stacked: true, grid: { display: false } },
+      y: { stacked: true, grid: { color: '#eee' } }
+    },
+    plugins: {
+      legend: { position: 'bottom', labels: { boxWidth: 12, padding: 12, font: { size: 11 } } }
+    }
+  }
+});
+
+// 同行者（6月）
+new Chart(document.getElementById('chartCompanion'), {
+  type: 'bar',
+  data: {
+    labels: ['パートナー','未就学児家族','小学生家族','友人','中学生以上家族','その他家族','ひとり','親'],
+    datasets: [{
+      data: [0,0,0,0,0,0,0,0],
+      backgroundColor: ACCENT, borderWidth: 0, barThickness: 12
+    }]
+  },
+  options: {
+    maintainAspectRatio: false, indexAxis: 'y',
+    scales: {
+      x: { grid: { color: '#eee' } },
+      y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+    },
+    plugins: { legend: { display: false } }
+  }
+});
+
+// 訪問回数（6月）
+new Chart(document.getElementById('chartVisitCount'), {
+  type: 'bar',
+  data: {
+    labels: ['初めて','2-3回','4-5回','6-10回','11回以上'],
+    datasets: [{
+      data: [0,0,0,0,0],
+      backgroundColor: ACCENT, borderWidth: 0, barThickness: 34
+    }]
+  },
+  options: {
+    maintainAspectRatio: false,
+    scales: {
+      x: { grid: { display: false } },
+      y: { grid: { color: '#eee' } }
+    },
+    plugins: { legend: { display: false } }
+  }
+});
+</script>
+
+</body>
+</html>
